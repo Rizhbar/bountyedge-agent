@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BountyEdge Agent — Solana bounty intelligence</title>
+<style>
+  :root{--bg:#0b1020;--card:#141a30;--line:#263056;--text:#e8ecf8;--muted:#9aa6c7;--accent:#7ee2a8;--warn:#ffb86b;--bad:#ff7b7b;--chip:#1d2748}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+  header{padding:22px 20px 8px} h1{margin:0;font-size:26px} .sub{color:var(--muted)}
+  .wrap{padding:12px 20px 30px;display:grid;gap:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card h2{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .big{font-size:24px;font-weight:700} .pos{color:var(--accent)} .neg{color:var(--bad)}
+  table{width:100%;border-collapse:collapse} th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  a{color:#9fc2ff;text-decoration:none} a:hover{text-decoration:underline}
+  .badge{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);font-size:12px}
+  .score{font-weight:700;color:var(--accent)} .soon{color:var(--warn);font-weight:700}
+  .why{color:var(--muted);font-size:13px} .alert{border-left:3px solid var(--warn);padding:6px 10px;margin:6px 0;background:#1a2138;border-radius:6px}
+  .foot{color:var(--muted);font-size:13px} button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 BountyEdge Agent</h1>
+  <div class="sub">Live Superteam Earn bounties × CoinGecko market momentum — scored, explained, alerted. <span id="stamp"></span></div>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <div class="card"><h2>SOL (CoinGecko)</h2><div class="big" id="solPrice">—</div><div id="solChange"></div></div>
+    <div class="card"><h2>Trending on CoinGecko</h2><div id="trending">—</div></div>
+    <div class="card"><h2>Solana ecosystem movers</h2><div id="movers">—</div></div>
+    <div class="card"><h2>On-chain DEX (Solana pools)</h2><div id="dex">—</div></div>
+  </div>
+  <div class="card"><h2>Alerts</h2><div id="alerts">—</div></div>
+  <div class="card">
+    <h2>Bounties by momentum-adjusted score <button id="refresh" style="float:right">↻ Reload data.json</button></h2>
+    <table><thead><tr><th>#</th><th>Bounty</th><th>Reward</th><th>Subs</th><th>Deadline</th><th>Access</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="foot">Score = (reward USD ÷ (submissions + 2)) × momentum factor from the reward token's CoinGecko 24h change (half-weighted, clamped ±30%). A rough opportunity estimate, not financial advice — always read the brief.</p>
+  </div>
+</div>
+<script>
+/*SNAPSHOT_START*/
+const EMBEDDED_SNAPSHOT = {"generatedAt":"2026-12-11T04:39:39.144Z","source":{"bounties":"https://superteam.fun/api/listings/?isWinnersAnnounced=false&take=100","coingecko":"https://api.coingecko.com/api/v3","coingeckoKey":"keyless public tier"},"market":{"sol":{"symbol":"SOL","name":"Solana","priceUsd":58.19,"change24h":-4.71022,"volume24h":2437428836},"trending":[{"name":"Bitcoin","symbol":"BTC","marketCapRank":1,"priceUsd":46925.431031015185,"change24h":-3.9031436235974404},{"name":"Bitway","symbol":"BTW","marketCapRank":31,"priceUsd":3.4078131383782004,"change24h":47.824609635554275},{"name":"Solana","symbol":"SOL","marketCapRank":7,"priceUsd":58.2009158764387,"change24h":-4.544445014680234},{"name":"Starknet","symbol":"STRK","marketCapRank":105,"priceUsd":0.04315479249167115,"change24h":2.7317211467351363},{"name":"Pudgy Penguins","symbol":"PENGU","marketCapRank":141,"priceUsd":0.0032638941198703084,"change24h":-3.2703032550592224},{"name":"Litecoin","symbol":"LTC","marketCapRank":26,"priceUsd":36.81950143788108,"change24h":3.4304059784190315},{"name":"Ethereum","symbol":"ETH","marketCapRank":2,"priceUsd":1456.949163755428,"change24h":-1.602482200847949}],"solanaMovers":[{"symbol":"SOL","name":"Solana","priceUsd":58.19,"change24h":-4.71022,"volume24h":2437428836},{"symbol":"CBBTC","name":"Coinbase Wrapped BTC","priceUsd":46917,"change24h":-4.02861,"volume24h":403624088},{"symbol":"WBTC","name":"Wrapped Bitcoin","priceUsd":46957,"change24h":-3.99555,"volume24h":165144425},{"symbol":"LINK","name":"Chainlink","priceUsd":7.15,"change24h":-3.90905,"volume24h":177542098},{"symbol":"USDT","name":"Tether","priceUsd":0.999362,"change24h":-0.03066,"volume24h":42222806387}],"onchain":{"available":false,"reason":"No COINGECKO_API_KEY set: on-chain DEX endpoints require an API key (verified HTTP 401 keyless). Set the hackathon key to enable trending Solana pools."}},"prices":{"USDC":{"coinId":"usd-coin","usd":0.999687,"change24h":-0.012001043243621116,"lastUpdatedAt":"2026-12-11T04:38:43.000Z"},"USDG":{"coinId":"global-dollar","usd":1,"change24h":-0.004930086330994411,"lastUpdatedAt":"2026-12-11T04:38:38.000Z"}},"bounties":[{"id":"33b93316-956c-436d-ad73-856aa8986a32","title":"Superteam UK Internships with Startups","slug":"superteam-uk-internships-with-startups","url":"https://superteam.fun/earn/listing/superteam-uk-internships-with-startups","sponsor":"Superteam UK","rewardAmount":1000,"token":"USDG","deadline":"2027-02-13T23:59:59.000Z","submissions":0,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":1000,"tokenPriceUsd":1,"tokenChange24h":-0.004930086330994411,"priceKnown":true,"baseScore":500,"momentumFactor":1,"score":499.99,"hoursLeft":1555.34,"explanation":["Reward 1,000 USDG ≈ $1,000 at CoinGecko $1.","Competition: 0 submissions so far → base score $1,000 / (0+2) = 500.00.","Momentum: USDG is down 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 64.8 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"6506004c-0442-4233-8af1-cf5e26919d71","title":"MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share","slug":"multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1","url":"https://superteam.fun/earn/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1","sponsor":"MultiHopper","rewardAmount":5000,"token":"USDC","deadline":"2027-01-11T21:59:59.000Z","submissions":100,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":4998.44,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":49,"momentumFactor":1,"score":49,"hoursLeft":761.34,"explanation":["Reward 5,000 USDC ≈ $4,998.44 at CoinGecko $0.999687.","Competition: 100 submissions so far → base score $4,998.44 / (100+2) = 49.00.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 31.7 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"5457fede-a7b9-4a35-9f46-f46b7f870fce","title":"Build Station: Winter Challenge | Race Updates","slug":"build-station-winter-challenge-race-updates","url":"https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates","sponsor":"Superteam Vietnam","rewardAmount":1000,"token":"USDC","deadline":"2027-01-19T16:59:59.000Z","submissions":34,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":999.69,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":27.77,"momentumFactor":1,"score":27.77,"hoursLeft":948.34,"explanation":["Reward 1,000 USDC ≈ $999.69 at CoinGecko $0.999687.","Competition: 34 submissions so far → base score $999.69 / (34+2) = 27.77.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 39.5 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"b9bb7618-20a9-4df8-ac79-4f26be59709e","title":"The Raenest Global Bounty - Writing, Video & Animation Bounty","slug":"the-raenest-global-bounty-writing-video-and-animation","url":"https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation","sponsor":"Raenest","rewardAmount":13000,"token":"USDC","deadline":"2026-12-13T22:59:59.000Z","submissions":618,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":12995.93,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":20.96,"momentumFactor":1,"score":20.96,"hoursLeft":66.34,"explanation":["Reward 13,000 USDC ≈ $12,995.93 at CoinGecko $0.999687.","Competition: 618 submissions so far → base score $12,995.93 / (618+2) = 20.96.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Urgency: only 66.3h left — enter now or skip.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"2a2bcef7-ba20-4799-ae5a-6fb09d89cf5a","title":"Create & Earn with Transit: Share Your Trading Experience","slug":"create-and-earn-with-transit-share-your-trading-experience","url":"https://superteam.fun/earn/listing/create-and-earn-with-transit-share-your-trading-experience","sponsor":"Transit Finance","rewardAmount":1000,"token":"USDC","deadline":"2026-12-28T15:59:59.000Z","submissions":61,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":999.69,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":15.87,"momentumFactor":1,"score":15.87,"hoursLeft":419.34,"explanation":["Reward 1,000 USDC ≈ $999.69 at CoinGecko $0.999687.","Competition: 61 submissions so far → base score $999.69 / (61+2) = 15.87.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 17.5 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"591423c3-bb3e-4f91-8ff0-69f163038ede","title":"Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards","slug":"build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards","url":"https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards","sponsor":"OOBE Protocol","rewardAmount":500,"token":"USDC","deadline":"2026-12-24T22:59:59.000Z","submissions":40,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":499.84,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":11.9,"momentumFactor":1,"score":11.9,"hoursLeft":330.34,"explanation":["Reward 500 USDC ≈ $499.84 at CoinGecko $0.999687.","Competition: 40 submissions so far → base score $499.84 / (40+2) = 11.90.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 13.8 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"4a19829a-05ba-43ba-a55e-8f77ec989d6e","title":"Write the Best X Thread or Article About Corium","slug":"write-the-best-x-thread-or-article-about-corium","url":"https://superteam.fun/earn/listing/write-the-best-x-thread-or-article-about-corium","sponsor":"Corium","rewardAmount":350,"token":"USDC","deadline":"2026-12-14T22:59:59.000Z","submissions":223,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":349.89,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":1.56,"momentumFactor":1,"score":1.55,"hoursLeft":90.34,"explanation":["Reward 350 USDC ≈ $349.89 at CoinGecko $0.999687.","Competition: 223 submissions so far → base score $349.89 / (223+2) = 1.56.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 3.8 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]},{"id":"b8818072-79a0-4dbf-9091-72d902907757","title":"Create an Engaging X Thread Introducing Anna AI Messenger","slug":"create-an-engaging-x-thread-introducing-anna-ai-messenger-1","url":"https://superteam.fun/earn/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1","sponsor":"Anna","rewardAmount":250,"token":"USDC","deadline":"2026-12-14T22:59:59.999Z","submissions":1148,"agentAccess":"HUMAN_ONLY","type":"bounty","rewardUsd":249.92,"tokenPriceUsd":0.999687,"tokenChange24h":-0.012001043243621116,"priceKnown":true,"baseScore":0.22,"momentumFactor":1,"score":0.22,"hoursLeft":90.34,"explanation":["Reward 250 USDC ≈ $249.92 at CoinGecko $0.999687.","Competition: 1148 submissions so far → base score $249.92 / (1148+2) = 0.22.","Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).","Runway: 3.8 days left to build a quality entry.","Access: HUMAN_ONLY — a human must submit; the agent prepares the work."]}],"alerts":[{"type":"DEADLINE_SOON","at":"2026-12-11T04:39:39.144Z","bounty":"The Raenest Global Bounty - Writing, Video & Animation Bounty","detail":"Deadline in 66.3h (2026-12-13T22:59:59.000Z). Score 20.96, 618 submissions. https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation"}],"telegramDigest":"🎯 BountyEdge — 2026-12-11T04:39Z\nSOL $58.19 (-4.71% 24h) · 8 bounties tracked\n1. Superteam UK Internships with Startups — score 499.99, $1,000, 0 subs, 1555h left\n2. MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share — score 49, $4,998.44, 100 subs, 761h left\n3. Build Station: Winter Challenge | Race Updates — score 27.77, $999.69, 34 subs, 948h left\n⚠️ Deadline in 66.3h (2026-12-13T22:59:59.000Z). Score 20.96, 618 submissions. https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation"};
+/*SNAPSHOT_END*/
+const pct = n => n==null ? 'n/a' : (n>=0?'+':'') + Number(n).toFixed(2) + '%';
+const cls = n => n==null ? '' : (n>=0 ? 'pos' : 'neg');
+const fmt = n => Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+function render(d){
+  if(!d){ document.getElementById('stamp').textContent = 'No data yet — run: node agent.mjs'; return; }
+  document.getElementById('stamp').textContent = 'Data: ' + d.generatedAt + ' · CoinGecko: ' + d.source.coingeckoKey;
+  const sol = d.market.sol;
+  document.getElementById('solPrice').textContent = sol ? '$' + fmt(sol.priceUsd) : 'n/a';
+  document.getElementById('solChange').innerHTML = sol ? `<span class="${cls(sol.change24h)}">${pct(sol.change24h)} 24h</span>` : '';
+  document.getElementById('trending').innerHTML = (d.market.trending||[]).map(t=>`${t.symbol} <span class="${cls(t.change24h)}">${pct(t.change24h)}</span>`).join('<br>') || 'unavailable';
+  document.getElementById('movers').innerHTML = (d.market.solanaMovers||[]).map(m=>`${m.symbol} <span class="${cls(m.change24h)}">${pct(m.change24h)}</span>`).join('<br>') || 'unavailable';
+  const dex = d.market.onchain;
+  document.getElementById('dex').innerHTML = dex && dex.available
+    ? dex.pools.map(p=>`${p.name} <span class="${cls(p.change24h)}">${pct(p.change24h)}</span>`).join('<br>')
+    : `<span class="why">${dex ? dex.reason : 'unavailable'}</span>`;
+  document.getElementById('alerts').innerHTML = (d.alerts||[]).length
+    ? d.alerts.map(a=>`<div class="alert"><b>${a.type}</b> — ${a.detail}</div>`).join('')
+    : '<span class="why">No alerts this run.</span>';
+  document.getElementById('rows').innerHTML = d.bounties.map((b,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><a href="${b.url}" target="_blank" rel="noopener">${b.title}</a><div class="why">${b.sponsor} · ${b.explanation.join(' ')}</div></td>
+    <td>${fmt(b.rewardAmount)} ${b.token}<div class="why">≈ $${fmt(b.rewardUsd)}${b.tokenPriceUsd!=null?` @ $${b.tokenPriceUsd} (<span class="${cls(b.tokenChange24h)}">${pct(b.tokenChange24h)}</span>)`:''}</div></td>
+    <td>${b.submissions}</td>
+    <td class="${b.hoursLeft!=null&&b.hoursLeft<72?'soon':''}">${b.hoursLeft!=null? b.hoursLeft.toFixed(0)+'h left' : '—'}<div class="why">${b.deadline||''}</div></td>
+    <td><span class="badge">${b.agentAccess}</span></td>
+    <td><span class="score">${b.score}</span><div class="why">base ${b.baseScore} × ${b.momentumFactor}</div></td></tr>`).join('');
+}
+async function load(){
+  try{ const r = await fetch('./data.json', {cache:'no-store'}); if(!r.ok) throw 0; render(await r.json()); }
+  catch{ render(EMBEDDED_SNAPSHOT); }
+}
+document.getElementById('refresh').onclick = load;
+load();
+</script>
+</body>
+</html>

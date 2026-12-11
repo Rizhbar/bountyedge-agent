@@ -1,0 +1,14 @@
+{
+  "name": "bountyedge-agent",
+  "version": "1.0.0",
+  "description": "Autonomous Solana bounty hunter: Superteam Earn bounties x CoinGecko momentum, scored and alerted, with an MCP server.",
+  "type": "module",
+  "scripts": {
+    "start": "node agent.mjs",
+    "loop": "node agent.mjs --loop",
+    "mcp": "node mcp-server.mjs",
+    "test": "node --test bountyedge.test.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
