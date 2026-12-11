@@ -1,123 +1,159 @@
 {
-  "generatedAt": "2026-12-11T04:39:39.144Z",
+  "generatedAt": "2026-12-11T19:53:19.057Z",
   "source": {
     "bounties": "https://superteam.fun/api/listings/?isWinnersAnnounced=false&take=100",
-    "coingecko": "https://api.coingecko.com/api/v3",
-    "coingeckoKey": "keyless public tier"
+    "coingecko": "https://pro-api.coingecko.com/api/v3",
+    "coingeckoKey": "pro key set"
   },
   "market": {
     "sol": {
       "symbol": "SOL",
       "name": "Solana",
-      "priceUsd": 58.19,
-      "change24h": -4.71022,
-      "volume24h": 2437428836
+      "priceUsd": 56.19,
+      "change24h": -5.59913,
+      "volume24h": 2850450166
     },
     "trending": [
-      {
-        "name": "Bitcoin",
-        "symbol": "BTC",
-        "marketCapRank": 1,
-        "priceUsd": 46925.431031015185,
-        "change24h": -3.9031436235974404
-      },
-      {
-        "name": "Bitway",
-        "symbol": "BTW",
-        "marketCapRank": 31,
-        "priceUsd": 3.4078131383782004,
-        "change24h": 47.824609635554275
-      },
       {
         "name": "Solana",
         "symbol": "SOL",
         "marketCapRank": 7,
-        "priceUsd": 58.2009158764387,
-        "change24h": -4.544445014680234
+        "priceUsd": 56.19566837076566,
+        "change24h": -5.401237234421165
       },
       {
-        "name": "Starknet",
-        "symbol": "STRK",
-        "marketCapRank": 105,
-        "priceUsd": 0.04315479249167115,
-        "change24h": 2.7317211467351363
+        "name": "Bitcoin",
+        "symbol": "BTC",
+        "marketCapRank": 1,
+        "priceUsd": 46683.98768027112,
+        "change24h": -1.7312113179681892
       },
       {
-        "name": "Pudgy Penguins",
-        "symbol": "PENGU",
-        "marketCapRank": 141,
-        "priceUsd": 0.0032638941198703084,
-        "change24h": -3.2703032550592224
+        "name": "Zcash",
+        "symbol": "ZEC",
+        "marketCapRank": 11,
+        "priceUsd": 701.7103013642121,
+        "change24h": -9.263926357745124
       },
       {
-        "name": "Litecoin",
-        "symbol": "LTC",
-        "marketCapRank": 26,
-        "priceUsd": 36.81950143788108,
-        "change24h": 3.4304059784190315
+        "name": "Pearl",
+        "symbol": "PEARL",
+        "marketCapRank": 83,
+        "priceUsd": 1.5113125396741784,
+        "change24h": 3.8968201551322244
+      },
+      {
+        "name": "Bitway",
+        "symbol": "BTW",
+        "marketCapRank": 24,
+        "priceUsd": 4.319406351100648,
+        "change24h": 71.47968540364712
       },
       {
         "name": "Ethereum",
         "symbol": "ETH",
         "marketCapRank": 2,
-        "priceUsd": 1456.949163755428,
-        "change24h": -1.602482200847949
+        "priceUsd": 1443.1345014149376,
+        "change24h": -2.0596405974839076
+      },
+      {
+        "name": "Algorand",
+        "symbol": "ALGO",
+        "marketCapRank": 66,
+        "priceUsd": 0.10210581348797683,
+        "change24h": 3.1717376080611954
       }
     ],
     "solanaMovers": [
       {
         "symbol": "SOL",
         "name": "Solana",
-        "priceUsd": 58.19,
-        "change24h": -4.71022,
-        "volume24h": 2437428836
-      },
-      {
-        "symbol": "CBBTC",
-        "name": "Coinbase Wrapped BTC",
-        "priceUsd": 46917,
-        "change24h": -4.02861,
-        "volume24h": 403624088
-      },
-      {
-        "symbol": "WBTC",
-        "name": "Wrapped Bitcoin",
-        "priceUsd": 46957,
-        "change24h": -3.99555,
-        "volume24h": 165144425
+        "priceUsd": 56.19,
+        "change24h": -5.59913,
+        "volume24h": 2850450166
       },
       {
         "symbol": "LINK",
         "name": "Chainlink",
-        "priceUsd": 7.15,
-        "change24h": -3.90905,
-        "volume24h": 177542098
+        "priceUsd": 7.18,
+        "change24h": -2.24348,
+        "volume24h": 214583239
       },
       {
-        "symbol": "USDT",
-        "name": "Tether",
-        "priceUsd": 0.999362,
-        "change24h": -0.03066,
-        "volume24h": 42222806387
+        "symbol": "CBBTC",
+        "name": "Coinbase Wrapped BTC",
+        "priceUsd": 46655,
+        "change24h": -1.88604,
+        "volume24h": 358350681
+      },
+      {
+        "symbol": "WBTC",
+        "name": "Wrapped Bitcoin",
+        "priceUsd": 46704,
+        "change24h": -1.82239,
+        "volume24h": 154444079
+      },
+      {
+        "symbol": "USYC",
+        "name": "Circle USYC",
+        "priceUsd": 1.15,
+        "change24h": 0.04062,
+        "volume24h": 0
       }
     ],
     "onchain": {
-      "available": false,
-      "reason": "No COINGECKO_API_KEY set: on-chain DEX endpoints require an API key (verified HTTP 401 keyless). Set the hackathon key to enable trending Solana pools."
+      "available": true,
+      "pools": [
+        {
+          "name": "Punch / SOL",
+          "priceUsd": 0.0035144903045493518,
+          "change24h": 730.788,
+          "volume24hUsd": 13276686.5991442,
+          "reserveUsd": 396685.038
+        },
+        {
+          "name": "MOONCAT / WBTC",
+          "priceUsd": 0.0002539299349723052,
+          "change24h": 485.411,
+          "volume24hUsd": 4783597.73304099,
+          "reserveUsd": 49607.711
+        },
+        {
+          "name": "QEPE / WBTC",
+          "priceUsd": 0.00031989572883146415,
+          "change24h": -18.905,
+          "volume24hUsd": 1166159.22829116,
+          "reserveUsd": 58771.2295
+        },
+        {
+          "name": "TWO / SOL",
+          "priceUsd": 0.0011629778326018687,
+          "change24h": -30.411,
+          "volume24hUsd": 1861657.09732541,
+          "reserveUsd": 85963.1889
+        },
+        {
+          "name": "BITPE / SOL",
+          "priceUsd": 0.00007655477123416594,
+          "change24h": -92.304,
+          "volume24hUsd": 2280562.67121267,
+          "reserveUsd": 18922.7517
+        }
+      ]
     }
   },
   "prices": {
     "USDC": {
       "coinId": "usd-coin",
-      "usd": 0.999687,
-      "change24h": -0.012001043243621116,
-      "lastUpdatedAt": "2026-12-11T04:38:43.000Z"
+      "usd": 0.999676,
+      "change24h": 0.0016586976474421218,
+      "lastUpdatedAt": "2026-12-11T19:53:05.000Z"
     },
     "USDG": {
       "coinId": "global-dollar",
       "usd": 1,
-      "change24h": -0.004930086330994411,
-      "lastUpdatedAt": "2026-12-11T04:38:38.000Z"
+      "change24h": -0.006950200139504166,
+      "lastUpdatedAt": "2026-12-11T19:53:15.000Z"
     }
   },
   "bounties": [
@@ -135,17 +171,17 @@
       "type": "bounty",
       "rewardUsd": 1000,
       "tokenPriceUsd": 1,
-      "tokenChange24h": -0.004930086330994411,
+      "tokenChange24h": -0.006950200139504166,
       "priceKnown": true,
       "baseScore": 500,
       "momentumFactor": 1,
-      "score": 499.99,
-      "hoursLeft": 1555.34,
+      "score": 499.98,
+      "hoursLeft": 1540.11,
       "explanation": [
         "Reward 1,000 USDG ≈ $1,000 at CoinGecko $1.",
         "Competition: 0 submissions so far → base score $1,000 / (0+2) = 500.00.",
-        "Momentum: USDG is down 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 64.8 days left to build a quality entry.",
+        "Momentum: USDG is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 64.2 days left to build a quality entry.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     },
@@ -158,22 +194,22 @@
       "rewardAmount": 5000,
       "token": "USDC",
       "deadline": "2027-01-11T21:59:59.000Z",
-      "submissions": 100,
+      "submissions": 103,
       "agentAccess": "HUMAN_ONLY",
       "type": "bounty",
-      "rewardUsd": 4998.44,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
+      "rewardUsd": 4998.38,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
       "priceKnown": true,
-      "baseScore": 49,
+      "baseScore": 47.6,
       "momentumFactor": 1,
-      "score": 49,
-      "hoursLeft": 761.34,
+      "score": 47.6,
+      "hoursLeft": 746.11,
       "explanation": [
-        "Reward 5,000 USDC ≈ $4,998.44 at CoinGecko $0.999687.",
-        "Competition: 100 submissions so far → base score $4,998.44 / (100+2) = 49.00.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 31.7 days left to build a quality entry.",
+        "Reward 5,000 USDC ≈ $4,998.38 at CoinGecko $0.999676.",
+        "Competition: 103 submissions so far → base score $4,998.38 / (103+2) = 47.60.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 31.1 days left to build a quality entry.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     },
@@ -186,22 +222,22 @@
       "rewardAmount": 1000,
       "token": "USDC",
       "deadline": "2027-01-19T16:59:59.000Z",
-      "submissions": 34,
+      "submissions": 49,
       "agentAccess": "HUMAN_ONLY",
       "type": "bounty",
-      "rewardUsd": 999.69,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
+      "rewardUsd": 999.68,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
       "priceKnown": true,
-      "baseScore": 27.77,
+      "baseScore": 19.6,
       "momentumFactor": 1,
-      "score": 27.77,
-      "hoursLeft": 948.34,
+      "score": 19.6,
+      "hoursLeft": 933.11,
       "explanation": [
-        "Reward 1,000 USDC ≈ $999.69 at CoinGecko $0.999687.",
-        "Competition: 34 submissions so far → base score $999.69 / (34+2) = 27.77.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 39.5 days left to build a quality entry.",
+        "Reward 1,000 USDC ≈ $999.68 at CoinGecko $0.999676.",
+        "Competition: 49 submissions so far → base score $999.68 / (49+2) = 19.60.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 38.9 days left to build a quality entry.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     },
@@ -214,50 +250,22 @@
       "rewardAmount": 13000,
       "token": "USDC",
       "deadline": "2026-12-13T22:59:59.000Z",
-      "submissions": 618,
+      "submissions": 710,
       "agentAccess": "HUMAN_ONLY",
       "type": "bounty",
-      "rewardUsd": 12995.93,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
+      "rewardUsd": 12995.79,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
       "priceKnown": true,
-      "baseScore": 20.96,
+      "baseScore": 18.25,
       "momentumFactor": 1,
-      "score": 20.96,
-      "hoursLeft": 66.34,
+      "score": 18.25,
+      "hoursLeft": 51.11,
       "explanation": [
-        "Reward 13,000 USDC ≈ $12,995.93 at CoinGecko $0.999687.",
-        "Competition: 618 submissions so far → base score $12,995.93 / (618+2) = 20.96.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Urgency: only 66.3h left — enter now or skip.",
-        "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
-      ]
-    },
-    {
-      "id": "2a2bcef7-ba20-4799-ae5a-6fb09d89cf5a",
-      "title": "Create & Earn with Transit: Share Your Trading Experience",
-      "slug": "create-and-earn-with-transit-share-your-trading-experience",
-      "url": "https://superteam.fun/earn/listing/create-and-earn-with-transit-share-your-trading-experience",
-      "sponsor": "Transit Finance",
-      "rewardAmount": 1000,
-      "token": "USDC",
-      "deadline": "2026-12-28T15:59:59.000Z",
-      "submissions": 61,
-      "agentAccess": "HUMAN_ONLY",
-      "type": "bounty",
-      "rewardUsd": 999.69,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
-      "priceKnown": true,
-      "baseScore": 15.87,
-      "momentumFactor": 1,
-      "score": 15.87,
-      "hoursLeft": 419.34,
-      "explanation": [
-        "Reward 1,000 USDC ≈ $999.69 at CoinGecko $0.999687.",
-        "Competition: 61 submissions so far → base score $999.69 / (61+2) = 15.87.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 17.5 days left to build a quality entry.",
+        "Reward 13,000 USDC ≈ $12,995.79 at CoinGecko $0.999676.",
+        "Competition: 710 submissions so far → base score $12,995.79 / (710+2) = 18.25.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Urgency: only 51.1h left — enter now or skip.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     },
@@ -274,18 +282,46 @@
       "agentAccess": "HUMAN_ONLY",
       "type": "bounty",
       "rewardUsd": 499.84,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
       "priceKnown": true,
       "baseScore": 11.9,
       "momentumFactor": 1,
       "score": 11.9,
-      "hoursLeft": 330.34,
+      "hoursLeft": 315.11,
       "explanation": [
-        "Reward 500 USDC ≈ $499.84 at CoinGecko $0.999687.",
+        "Reward 500 USDC ≈ $499.84 at CoinGecko $0.999676.",
         "Competition: 40 submissions so far → base score $499.84 / (40+2) = 11.90.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 13.8 days left to build a quality entry.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 13.1 days left to build a quality entry.",
+        "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
+      ]
+    },
+    {
+      "id": "2a2bcef7-ba20-4799-ae5a-6fb09d89cf5a",
+      "title": "Create & Earn with Transit: Share Your Trading Experience",
+      "slug": "create-and-earn-with-transit-share-your-trading-experience",
+      "url": "https://superteam.fun/earn/listing/create-and-earn-with-transit-share-your-trading-experience",
+      "sponsor": "Transit Finance",
+      "rewardAmount": 1000,
+      "token": "USDC",
+      "deadline": "2026-12-28T15:59:59.000Z",
+      "submissions": 253,
+      "agentAccess": "HUMAN_ONLY",
+      "type": "bounty",
+      "rewardUsd": 999.68,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
+      "priceKnown": true,
+      "baseScore": 3.92,
+      "momentumFactor": 1,
+      "score": 3.92,
+      "hoursLeft": 404.11,
+      "explanation": [
+        "Reward 1,000 USDC ≈ $999.68 at CoinGecko $0.999676.",
+        "Competition: 253 submissions so far → base score $999.68 / (253+2) = 3.92.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 16.8 days left to build a quality entry.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     },
@@ -298,22 +334,22 @@
       "rewardAmount": 350,
       "token": "USDC",
       "deadline": "2026-12-14T22:59:59.000Z",
-      "submissions": 223,
+      "submissions": 294,
       "agentAccess": "HUMAN_ONLY",
       "type": "bounty",
       "rewardUsd": 349.89,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
       "priceKnown": true,
-      "baseScore": 1.56,
+      "baseScore": 1.18,
       "momentumFactor": 1,
-      "score": 1.55,
-      "hoursLeft": 90.34,
+      "score": 1.18,
+      "hoursLeft": 75.11,
       "explanation": [
-        "Reward 350 USDC ≈ $349.89 at CoinGecko $0.999687.",
-        "Competition: 223 submissions so far → base score $349.89 / (223+2) = 1.56.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 3.8 days left to build a quality entry.",
+        "Reward 350 USDC ≈ $349.89 at CoinGecko $0.999676.",
+        "Competition: 294 submissions so far → base score $349.89 / (294+2) = 1.18.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 3.1 days left to build a quality entry.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     },
@@ -326,22 +362,22 @@
       "rewardAmount": 250,
       "token": "USDC",
       "deadline": "2026-12-14T22:59:59.999Z",
-      "submissions": 1148,
+      "submissions": 1200,
       "agentAccess": "HUMAN_ONLY",
       "type": "bounty",
       "rewardUsd": 249.92,
-      "tokenPriceUsd": 0.999687,
-      "tokenChange24h": -0.012001043243621116,
+      "tokenPriceUsd": 0.999676,
+      "tokenChange24h": 0.0016586976474421218,
       "priceKnown": true,
-      "baseScore": 0.22,
+      "baseScore": 0.21,
       "momentumFactor": 1,
-      "score": 0.22,
-      "hoursLeft": 90.34,
+      "score": 0.21,
+      "hoursLeft": 75.11,
       "explanation": [
-        "Reward 250 USDC ≈ $249.92 at CoinGecko $0.999687.",
-        "Competition: 1148 submissions so far → base score $249.92 / (1148+2) = 0.22.",
-        "Momentum: USDC is down 0.01% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
-        "Runway: 3.8 days left to build a quality entry.",
+        "Reward 250 USDC ≈ $249.92 at CoinGecko $0.999676.",
+        "Competition: 1200 submissions so far → base score $249.92 / (1200+2) = 0.21.",
+        "Momentum: USDC is up 0.00% in 24h → factor ×1.000 (half-weighted, clamped to ±30%).",
+        "Runway: 3.1 days left to build a quality entry.",
         "Access: HUMAN_ONLY — a human must submit; the agent prepares the work."
       ]
     }
@@ -349,10 +385,16 @@
   "alerts": [
     {
       "type": "DEADLINE_SOON",
-      "at": "2026-12-11T04:39:39.144Z",
+      "at": "2026-12-11T19:53:19.057Z",
       "bounty": "The Raenest Global Bounty - Writing, Video & Animation Bounty",
-      "detail": "Deadline in 66.3h (2026-12-13T22:59:59.000Z). Score 20.96, 618 submissions. https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation"
+      "detail": "Deadline in 51.1h (2026-12-13T22:59:59.000Z). Score 18.25, 710 submissions. https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation"
+    },
+    {
+      "type": "ECOSYSTEM_MOMENTUM",
+      "at": "2026-12-11T19:53:19.057Z",
+      "bounty": null,
+      "detail": "SOL is -5.60% in 24h at $56.19 — Solana-denominated rewards are repricing."
     }
   ],
-  "telegramDigest": "🎯 BountyEdge — 2026-12-11T04:39Z\nSOL $58.19 (-4.71% 24h) · 8 bounties tracked\n1. Superteam UK Internships with Startups — score 499.99, $1,000, 0 subs, 1555h left\n2. MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share — score 49, $4,998.44, 100 subs, 761h left\n3. Build Station: Winter Challenge | Race Updates — score 27.77, $999.69, 34 subs, 948h left\n⚠️ Deadline in 66.3h (2026-12-13T22:59:59.000Z). Score 20.96, 618 submissions. https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation"
+  "telegramDigest": "🎯 BountyEdge — 2026-12-11T19:53Z\nSOL $56.19 (-5.60% 24h) · 8 bounties tracked\n1. Superteam UK Internships with Startups — score 499.98, $1,000, 0 subs, 1540h left\n2. MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share — score 47.6, $4,998.38, 103 subs, 746h left\n3. Build Station: Winter Challenge | Race Updates — score 19.6, $999.68, 49 subs, 933h left\n⚠️ Deadline in 51.1h (2026-12-13T22:59:59.000Z). Score 18.25, 710 submissions. https://superteam.fun/earn/listing/the-raenest-global-bounty-writing-video-and-animation | SOL is -5.60% in 24h at $56.19 — Solana-denominated rewards are repricing."
 }
